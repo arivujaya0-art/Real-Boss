@@ -1,7 +1,7 @@
  <!DOCTYPE html>
 <html lang="en">
 <head>
-  <!-- Clean, ad-free live viewing page. -->
+  <!-- Live viewing page with popunder and social-bar ad integrations. -->
 
  <meta name="referrer" content="no-referrer-when-downgrade" />
 
@@ -12,7 +12,7 @@
   <meta name="description" content="Watch the Simply Logic Studios live telecast, join the real-time chat and share your reactions.">
 
   <title>SK’s Cine World | Live</title>
-  <!-- No third-party advertising scripts. -->
+  <!-- Ad scripts are loaded below with provider load/error diagnostics. -->
 
   <!-- =====================================
          WEBSITE DESIGN
@@ -504,6 +504,11 @@ body{
     Admin Login
   </button>
 
+  <!-- Popunder provider: load once before the visitor's first Play Live click. -->
+  <script data-cfasync="false" src="https://afders.org/1/45382f1947ec17c353f9e510f03cef47"
+    onload="console.info('Popunder provider script loaded.')"
+    onerror="console.error('Popunder provider script failed to load. Check ad-blocking, DNS, or provider/domain approval.')"></script>
+
   <!-- =====================================
        WEBSITE JAVASCRIPT
   ====================================== -->
@@ -614,14 +619,13 @@ body{
   player2Btn?.addEventListener("click", () => switchLivePlayer("player2"));
 
 
-  /* Popunder is loaded only after the visitor clicks Play Live.
-     The button returns every 5 minutes, including in custom/native fullscreen. */
+  /* Popunder script is loaded before the first visitor click.
+     Loading it inside the click handler can lose browser user activation. */
   const playerPlayAdOverlay = document.getElementById("playerPlayAdOverlay");
   const playerPlayAdButton = document.getElementById("playerPlayAdButton");
-  const POPUNDER_SCRIPT_URL =
-    "https://afders.org/1/45382f1947ec17c353f9e510f03cef47";
   const PLAYER_AD_INTERVAL_MS = 5 * 60 * 1000;
   let playerAdReturnTimer = null;
+  let playerAdClickCount = 0;
 
   function showPlayerPlayAdButton() {
     if (playerPlayAdOverlay) playerPlayAdOverlay.hidden = false;
@@ -633,25 +637,18 @@ body{
 
   function schedulePlayerAdButton() {
     if (playerAdReturnTimer) clearTimeout(playerAdReturnTimer);
-    playerAdReturnTimer = setTimeout(() => {
-      showPlayerPlayAdButton();
-    }, PLAYER_AD_INTERVAL_MS);
+    playerAdReturnTimer = setTimeout(showPlayerPlayAdButton, PLAYER_AD_INTERVAL_MS);
   }
 
   playerPlayAdButton?.addEventListener("click", () => {
-    // Only this button loads the popunder script; player switching/chat do not.
-    const adScript = document.createElement("script");
-    adScript.setAttribute("data-cfasync", "false");
-    adScript.src = POPUNDER_SCRIPT_URL;
-    adScript.async = true;
-    document.head.appendChild(adScript);
-
+    // The provider script is already loaded and can observe this real click.
+    playerAdClickCount += 1;
     hidePlayerPlayAdButton();
     schedulePlayerAdButton();
+    console.info("Play Live clicked. Popunder provider should handle this user gesture.");
   });
 
-  // First Play button is visible immediately. Its next appearance is 5 minutes
-  // after each click; the timer is not paused by fullscreen mode.
+  // First Play button is visible immediately; it returns after five minutes.
   showPlayerPlayAdButton();
 
 
@@ -991,8 +988,10 @@ body{
   </script>
 
 
-  <!-- Requested social-bar ad (loaded once per page visit) -->
-  <script data-cfasync="false" src="https://bicea.org/14/a9456ece84735335d54c7eafd73f2aad"></script>
+  <!-- Social bar provider: one page-load script; do not duplicate it. -->
+  <script data-cfasync="false" src="https://bicea.org/14/a9456ece84735335d54c7eafd73f2aad"
+    onload="console.info('Social-bar provider script loaded.')"
+    onerror="console.error('Social-bar provider script failed to load. Check ad-blocking, DNS, or provider/domain approval.')"></script>
 
 </body>
 </html> 

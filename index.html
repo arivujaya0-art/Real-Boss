@@ -65,6 +65,30 @@ header{padding:14px 0}
 .reaction-btn{width:39px;height:39px}
 }
 
+
+
+/* Player source selector */
+.player-switcher{
+  display:flex;gap:10px;align-items:center;padding:12px 18px;
+  background:var(--panel);border-top:1px solid var(--line);
+}
+.player-switch-btn{
+  appearance:none;border:1px solid var(--line);border-radius:999px;
+  background:var(--panel);color:var(--text);padding:9px 20px;
+  font:inherit;font-size:14px;font-weight:800;cursor:pointer;
+  transition:background .18s ease,color .18s ease,border-color .18s ease;
+}
+.player-switch-btn.active{
+  background:#e11d2e;color:#fff;border-color:#e11d2e;
+}
+.player-switch-btn:focus-visible{
+  outline:3px solid #f87171;outline-offset:2px;
+}
+@media(max-width:600px){
+  .player-switcher{padding:10px 12px;gap:8px}
+  .player-switch-btn{flex:1;padding:9px 12px;font-size:13px}
+}
+
 /* Custom fullscreen video player */
 .player.sls-fullscreen-fallback{
   position:fixed!important;inset:0!important;z-index:100000!important;
@@ -341,6 +365,11 @@ body{
         </span>
       </div>
 
+      <div class="player-switcher" role="group" aria-label="Choose video player">
+        <button type="button" class="player-switch-btn active" id="player1Btn" aria-pressed="true">Player 1</button>
+        <button type="button" class="player-switch-btn" id="player2Btn" aria-pressed="false">Player 2</button>
+      </div>
+
       <div class="player">
 <iframe
           id="liveFrame"
@@ -523,6 +552,30 @@ body{
   if (liveFrame) {
     liveFrame.setAttribute("loading", "eager");
   }
+
+
+  /* Player 1 / Player 2 source switching */
+  const playerSources = {
+    player1: "https://vkvideo.ru/video_ext.php?oid=1129805393&id=456239019",
+    player2: "https://player4.namtamil.com/videos/abbd4fae-f28d-41c6-8ff0-1942faf3aec2"
+  };
+  const player1Btn = document.getElementById("player1Btn");
+  const player2Btn = document.getElementById("player2Btn");
+
+  function switchLivePlayer(playerKey) {
+    if (!liveFrame || !playerSources[playerKey]) return;
+    if (liveFrame.getAttribute("src") !== playerSources[playerKey]) {
+      liveFrame.setAttribute("src", playerSources[playerKey]);
+    }
+    const isPlayer1 = playerKey === "player1";
+    player1Btn?.classList.toggle("active", isPlayer1);
+    player2Btn?.classList.toggle("active", !isPlayer1);
+    player1Btn?.setAttribute("aria-pressed", String(isPlayer1));
+    player2Btn?.setAttribute("aria-pressed", String(!isPlayer1));
+  }
+
+  player1Btn?.addEventListener("click", () => switchLivePlayer("player1"));
+  player2Btn?.addEventListener("click", () => switchLivePlayer("player2"));
 
   /* =====================================
      EMOJI REACTIONS

@@ -95,6 +95,23 @@ header{padding:14px 0}
   .sls-play-ad-icon{width:26px;height:26px}
 }
 
+/* VAST pre-roll ad layer shown after Play Live is clicked */
+.sls-vast-ad-layer{
+  position:absolute;inset:0;z-index:18;background:#000;overflow:hidden;
+}
+.sls-vast-ad-layer[hidden]{display:none!important}
+.sls-vast-content-video{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000;
+}
+.sls-vast-ad-container{position:absolute;inset:0;width:100%;height:100%;z-index:2}
+.sls-vast-ad-status{
+  position:absolute;left:12px;top:12px;z-index:3;padding:5px 9px;
+  border-radius:6px;background:#000b;color:#fff;font-size:12px;font-weight:700;
+  pointer-events:none;
+}
+.player.sls-vast-active #liveFrame{visibility:hidden}
+.player.sls-vast-active #playerPlayAdOverlay{display:none!important}
+
 /* Player source selector */
 .player-switcher{
   display:flex;gap:10px;align-items:center;padding:12px 18px;
@@ -404,6 +421,14 @@ body{
           </button>
         </div>
 
+        <!-- VAST pre-roll layer. The ad is shown only after Play Live is clicked. -->
+        <div id="slsVastAdLayer" class="sls-vast-ad-layer" hidden aria-label="Video advertisement">
+          <video id="slsVastContentVideo" class="sls-vast-content-video"
+            playsinline preload="auto"></video>
+          <div id="slsVastAdContainer" class="sls-vast-ad-container"></div>
+          <div id="slsVastAdStatus" class="sls-vast-ad-status" aria-live="polite">Loading ad…</div>
+        </div>
+
 
         <div id="youtubeLiveCommentsOverlay" class="youtube-live-comments"
           aria-live="polite" aria-atomic="false" aria-label="Latest YouTube live chat comments"></div>
@@ -498,6 +523,7 @@ body{
        WEBSITE JAVASCRIPT
   ====================================== -->
 
+  <script src="https://imasdk.googleapis.com/js/sdkloader/ima3.js"></script>
   <script>
   "use strict";
 
@@ -625,15 +651,147 @@ body{
     playerAdReturnTimer = setTimeout(showPlayerPlayAdButton, PLAYER_AD_INTERVAL_MS);
   }
 
+  const slsVastAdLayer = document.getElementById("slsVastAdLayer");
+  const slsVastVideo = document.getElementById("slsVastContentVideo");
+  const slsVastAdContainer = document.getElementById("slsVastAdContainer");
+  const slsVastAdStatus = document.getElementById("slsVastAdStatus");
+  const slsPlayerElement = document.querySelector(".player");
+  const SLS_VAST_TAG_URL = "https://crookedagreement.com/dNmfF.zgdPGkNCvkZPGiUV/jeemW9JubZ_UhlNkPPFTmcm2UNqz/YTz/NZDgkPtDNuzeYk3ZNTjmMs1wMUwl";
+  let slsImaLoader = null;
+  let slsVastTimeout = null;
+  let slsVastManager = null;
+  let slsVastFinished = false;
+
+  function finishSlsVastAd(reason) {
+    if (slsVastFinished) return;
+    slsVastFinished = true;
+    if (slsVastTimeout) window.clearTimeout(slsVastTimeout);
+    slsVastTimeout = null;
+
+    try { slsVastManager?.destroy(); } catch (e) {}
+    slsVastManager = null;
+
+    if (slsVastAdLayer) slsVastAdLayer.hidden = true;
+    slsPlayerElement?.classList.remove("sls-vast-active");
+
+    if (liveFrame) {
+      liveFrame.style.visibility = "visible";
+      liveFrame.removeAttribute("aria-hidden");
+    }
+    console.info("VAST ad finished/fallback:", reason);
+  }
+
+  function startSlsVastAdThenLive() {
+    if (!slsVastAdLayer || !slsVastVideo || !slsVastAdContainer) {
+      console.warn("VAST ad elements missing; opening live stream.");
+      return;
+    }
+
+    // Keep the original Play Live click as the user gesture for IMA initialization.
+    slsVastFinished = false;
+    slsVastAdLayer.hidden = false;
+    slsPlayerElement?.classList.add("sls-vast-active");
+    if (slsVastAdStatus) slsVastAdStatus.textContent = "Loading video ad…";
+
+    slsVastTimeout = window.setTimeout(() => {
+      finishSlsVastAd("ad request timeout");
+    }, 15000);
+
+    if (!window.google || !google.ima) {
+      console.warn("Google IMA SDK not ready; opening live stream.");
+      finishSlsVastAd("IMA SDK unavailable");
+      return;
+    }
+
+    try {
+      const adDisplayContainer = new google.ima.AdDisplayContainer(
+        slsVastAdContainer, slsVastVideo
+      );
+      const adsLoader = new google.ima.AdsLoader(adDisplayContainer);
+
+      adsLoader.addEventListener(
+        google.ima.AdsManagerLoadedEvent.Type.ADS_MANAGER_LOADED,
+        (event) => {
+          try {
+            const renderingSettings = new google.ima.AdsRenderingSettings();
+            renderingSettings.restoreCustomPlaybackStateOnAdBreakComplete = true;
+            slsVastManager = event.getAdsManager(slsVastVideo, renderingSettings);
+
+            slsVastManager.addEventListener(
+              google.ima.AdEvent.Type.LOADED,
+              () => {
+                if (slsVastAdStatus) slsVastAdStatus.textContent = "Advertisement";
+              }
+            );
+            slsVastManager.addEventListener(
+              google.ima.AdEvent.Type.COMPLETE,
+              () => finishSlsVastAd("ad completed")
+            );
+            slsVastManager.addEventListener(
+              google.ima.AdEvent.Type.ALL_ADS_COMPLETED,
+              () => finishSlsVastAd("all ads completed")
+            );
+            slsVastManager.addEventListener(
+              google.ima.AdEvent.Type.SKIPPED,
+              () => finishSlsVastAd("ad skipped")
+            );
+            slsVastManager.addEventListener(
+              google.ima.AdErrorEvent.Type.AD_ERROR,
+              (adErrorEvent) => {
+                console.error("IMA ad error:", adErrorEvent.getError());
+                finishSlsVastAd("IMA ad error");
+              }
+            );
+
+            slsVastManager.init(
+              slsVastVideo.clientWidth || slsVastAdLayer.clientWidth,
+              slsVastVideo.clientHeight || slsVastAdLayer.clientHeight,
+              google.ima.ViewMode.NORMAL
+            );
+            slsVastManager.start();
+          } catch (err) {
+            console.error("Could not start VAST ad manager:", err);
+            finishSlsVastAd("manager start failed");
+          }
+        },
+        false
+      );
+
+      adsLoader.addEventListener(
+        google.ima.AdErrorEvent.Type.AD_ERROR,
+        (event) => {
+          console.error("VAST request error:", event.getError());
+          finishSlsVastAd("VAST request error");
+        },
+        false
+      );
+
+      adDisplayContainer.initialize();
+      const adsRequest = new google.ima.AdsRequest();
+      adsRequest.adTagUrl = SLS_VAST_TAG_URL;
+      adsRequest.linearAdSlotWidth = slsVastAdLayer.clientWidth || 640;
+      adsRequest.linearAdSlotHeight = slsVastAdLayer.clientHeight || 360;
+      adsRequest.nonLinearAdSlotWidth = slsVastAdLayer.clientWidth || 640;
+      adsRequest.nonLinearAdSlotHeight = Math.max(
+        50, Math.floor((slsVastAdLayer.clientHeight || 360) * 0.2)
+      );
+      adsRequest.setAdWillAutoPlay(true);
+      adsRequest.setAdWillPlayMuted(false);
+      adsLoader.requestAds(adsRequest);
+    } catch (err) {
+      console.error("VAST/IMA setup error:", err);
+      finishSlsVastAd("IMA setup error");
+    }
+  }
+
   playerPlayAdButton?.addEventListener("click", () => {
-    // Keep this as a real user click; the provider script loaded in <head>
-    // listens for the gesture. Do not call window.open here, which can
-    // conflict with the ad network and browser popup protections.
+    // The Hilltop provider can use the same user gesture; VAST is handled by IMA.
     playerAdClickCount += 1;
     hidePlayerPlayAdButton();
     schedulePlayerAdButton();
+    startSlsVastAdThenLive();
 
-    console.info("Play Live clicked. HilltopAds popunder is configured site-wide by its provider script.");
+    console.info("Play Live clicked. Hilltop popunder remains provider-controlled; VAST pre-roll requested.");
   });
 
   // First Play button is visible immediately; it returns after five minutes.

@@ -323,7 +323,7 @@ body{
     .live-image-strip-inner { display: flex; gap: 12px; width: max-content; }
     .live-image-link { display: flex; flex: 0 0 300px; width: 300px; max-width: 320px; min-width: 180px; height: min(62vh, 520px); min-height: 220px; align-items: center; justify-content: center; overflow: hidden; border-radius: 12px; background: #101820; border: 1px solid rgba(255,255,255,.12); scroll-snap-align: start; box-sizing: border-box; }
     .live-image-link img { display: block; width: 100%; height: 100%; object-fit: contain; object-position: center; }
-    .live-image-link:focus-visible { outline: 3px solid #ffcc00; outline-offset: 3px; }
+    .live-image-link { cursor: default; }\n    .live-image-link img { user-select: none; -webkit-user-drag: none; }
     .image-carousel-arrow { position: absolute; top: 50%; transform: translateY(-50%); z-index: 2; width: 36px; height: 36px; border: 0; border-radius: 50%; background: rgba(12,20,28,.88); color: #fff; font-size: 28px; line-height: 1; cursor: pointer; box-shadow: 0 2px 10px rgba(0,0,0,.25); }
     .image-carousel-prev { left: 5px; } .image-carousel-next { right: 5px; }
     .image-carousel-arrow:disabled { opacity: .35; cursor: default; }
@@ -507,21 +507,21 @@ l.parentNode.insertBefore(s, l);
       <button class="image-carousel-arrow image-carousel-prev" type="button" aria-label="Previous images">&#8249;</button>
       <div class="live-image-viewport">
         <div class="live-image-strip-inner">
-          <a class="live-image-link" href="https://drive.google.com/file/d/1KceB9OsAwDgCmX-tGtJIY0gRFhfwnVYA/view?usp=drivesdk" target="_blank" rel="noopener noreferrer" aria-label="Open live image 1">
-            <img src="https://drive.google.com/thumbnail?id=1KceB9OsAwDgCmX-tGtJIY0gRFhfwnVYA&sz=w1200" alt="Live image 1" loading="lazy" referrerpolicy="no-referrer">
-          </a>
-          <a class="live-image-link" href="https://drive.google.com/file/d/1iVjeLZVQ9BU8j4chUJdWkA-unS-vU_7Y/view?usp=drivesdk" target="_blank" rel="noopener noreferrer" aria-label="Open live image 2">
-            <img src="https://drive.google.com/thumbnail?id=1iVjeLZVQ9BU8j4chUJdWkA-unS-vU_7Y&sz=w1200" alt="Live image 2" loading="lazy" referrerpolicy="no-referrer">
-          </a>
-          <a class="live-image-link" href="https://drive.google.com/file/d/1rAd5zSn8VGrUMhMf7fGbqmlIW1ByzP5W/view?usp=drivesdk" target="_blank" rel="noopener noreferrer" aria-label="Open live image 3">
-            <img src="https://drive.google.com/thumbnail?id=1rAd5zSn8VGrUMhMf7fGbqmlIW1ByzP5W&sz=w1200" alt="Live image 3" loading="lazy" referrerpolicy="no-referrer">
-          </a>
-          <a class="live-image-link" href="https://drive.google.com/file/d/1VQ_jtzwsVk4htMCg8I6R8u2HXgL2SjhF/view?usp=drivesdk" target="_blank" rel="noopener noreferrer" aria-label="Open live image 4">
-            <img src="https://drive.google.com/thumbnail?id=1VQ_jtzwsVk4htMCg8I6R8u2HXgL2SjhF&sz=w1200" alt="Live image 4" loading="lazy" referrerpolicy="no-referrer">
-          </a>
-          <a class="live-image-link" href="https://drive.google.com/file/d/1eVhe5WJGGGbwL2uFIaCRnnpAysAjJqyd/view?usp=drivesdk" target="_blank" rel="noopener noreferrer" aria-label="Open live image 5">
-            <img src="https://drive.google.com/thumbnail?id=1eVhe5WJGGGbwL2uFIaCRnnpAysAjJqyd&sz=w1200" alt="Live image 5" loading="lazy" referrerpolicy="no-referrer">
-          </a>
+                    <div class="live-image-link" aria-label="Live image 1">
+            <img src="https://drive.google.com/thumbnail?id=1fwjQb-mdh0qJU-y3kAO82thQjGJkKNYl&sz=w1200" alt="Live image 1" loading="lazy" referrerpolicy="no-referrer" draggable="false">
+          </div>
+                    <div class="live-image-link" aria-label="Live image 2">
+            <img src="https://drive.google.com/thumbnail?id=1fwjQb-mdh0qJU-y3kAO82thQjGJkKNYl&sz=w1200" alt="Live image 2" loading="lazy" referrerpolicy="no-referrer" draggable="false">
+          </div>
+                    <div class="live-image-link" aria-label="Live image 3">
+            <img src="https://drive.google.com/thumbnail?id=1dDEuwz09jZkcDByJAS8eCMGhuwK1QoFC&sz=w1200" alt="Live image 3" loading="lazy" referrerpolicy="no-referrer" draggable="false">
+          </div>
+                    <div class="live-image-link" aria-label="Live image 4">
+            <img src="https://drive.google.com/thumbnail?id=1VQ_jtzwsVk4htMCg8I6R8u2HXgL2SjhF&sz=w1200" alt="Live image 4" loading="lazy" referrerpolicy="no-referrer" draggable="false">
+          </div>
+                    <div class="live-image-link" aria-label="Live image 5">
+            <img src="https://drive.google.com/thumbnail?id=1eVhe5WJGGGbwL2uFIaCRnnpAysAjJqyd&sz=w1200" alt="Live image 5" loading="lazy" referrerpolicy="no-referrer" draggable="false">
+          </div>
         </div>
       </div>
       <button class="image-carousel-arrow image-carousel-next" type="button" aria-label="Next images">&#8250;</button>

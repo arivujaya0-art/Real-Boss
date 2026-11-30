@@ -315,6 +315,52 @@ body{
  .section-heading h2{font-size:16px}
  .youtube-chat-frame{border-radius:0}
 }
+
+    /* Images between live chat and reactions */
+    .live-image-strip {
+      width: 100%;
+      margin: 14px auto 16px;
+      padding: 0 12px;
+      box-sizing: border-box;
+    }
+    .live-image-strip-inner {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 10px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .live-image-link {
+      display: block;
+      overflow: hidden;
+      border-radius: 12px;
+      background: #101820;
+      border: 1px solid rgba(255,255,255,.12);
+      aspect-ratio: 16 / 9;
+    }
+    .live-image-link img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .live-image-link:focus-visible {
+      outline: 3px solid #ffcc00;
+      outline-offset: 3px;
+    }
+    @media (max-width: 700px) {
+      .live-image-strip-inner {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+      }
+      .live-image-link:last-child {
+        grid-column: 1 / -1;
+        max-width: calc(50% - 4px);
+        width: 100%;
+        justify-self: center;
+      }
+    }
+
 </style>
   <!-- HilltopAds popunder: site-wide provider script. Keep the supplied provider code intact. -->
   <script>
@@ -478,6 +524,28 @@ l.parentNode.insertBefore(s, l);
           allow="autoplay; encrypted-media"
           allowfullscreen>
         </iframe>
+      </div>
+    </section>
+
+
+    <!-- Image strip: shown after Live Chat and before reactions -->
+    <section class="live-image-strip" aria-label="Live stream images">
+      <div class="live-image-strip-inner">
+        <a class="live-image-link" href="https://drive.google.com/file/d/1KceB9OsAwDgCmX-tGtJIY0gRFhfwnVYA/view?usp=drivesdk" target="_blank" rel="noopener noreferrer" aria-label="Open live image 1">
+          <img src="https://drive.google.com/thumbnail?id=1KceB9OsAwDgCmX-tGtJIY0gRFhfwnVYA&sz=w1200" alt="Live image 1" loading="lazy" referrerpolicy="no-referrer">
+        </a>
+        <a class="live-image-link" href="https://drive.google.com/file/d/1iVjeLZVQ9BU8j4chUJdWkA-unS-vU_7Y/view?usp=drivesdk" target="_blank" rel="noopener noreferrer" aria-label="Open live image 2">
+          <img src="https://drive.google.com/thumbnail?id=1iVjeLZVQ9BU8j4chUJdWkA-unS-vU_7Y&sz=w1200" alt="Live image 2" loading="lazy" referrerpolicy="no-referrer">
+        </a>
+        <a class="live-image-link" href="https://drive.google.com/file/d/1rAd5zSn8VGrUMhMf7fGbqmlIW1ByzP5W/view?usp=drivesdk" target="_blank" rel="noopener noreferrer" aria-label="Open live image 3">
+          <img src="https://drive.google.com/thumbnail?id=1rAd5zSn8VGrUMhMf7fGbqmlIW1ByzP5W&sz=w1200" alt="Live image 3" loading="lazy" referrerpolicy="no-referrer">
+        </a>
+        <a class="live-image-link" href="https://drive.google.com/file/d/1VQ_jtzwsVk4htMCg8I6R8u2HXgL2SjhF/view?usp=drivesdk" target="_blank" rel="noopener noreferrer" aria-label="Open live image 4">
+          <img src="https://drive.google.com/thumbnail?id=1VQ_jtzwsVk4htMCg8I6R8u2HXgL2SjhF&sz=w1200" alt="Live image 4" loading="lazy" referrerpolicy="no-referrer">
+        </a>
+        <a class="live-image-link" href="https://drive.google.com/file/d/1eVhe5WJGGGbwL2uFIaCRnnpAysAjJqyd/view?usp=drivesdk" target="_blank" rel="noopener noreferrer" aria-label="Open live image 5">
+          <img src="https://drive.google.com/thumbnail?id=1eVhe5WJGGGbwL2uFIaCRnnpAysAjJqyd&sz=w1200" alt="Live image 5" loading="lazy" referrerpolicy="no-referrer">
+        </a>
       </div>
     </section>
 

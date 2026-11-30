@@ -316,49 +316,23 @@ body{
  .youtube-chat-frame{border-radius:0}
 }
 
-    /* Images between live chat and reactions */
-    .live-image-strip {
-      width: 100%;
-      margin: 14px auto 16px;
-      padding: 0 12px;
-      box-sizing: border-box;
-    }
-    .live-image-strip-inner {
-      display: grid;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: 10px;
-      max-width: 1100px;
-      margin: 0 auto;
-    }
-    .live-image-link {
-      display: block;
-      overflow: hidden;
-      border-radius: 12px;
-      background: #101820;
-      border: 1px solid rgba(255,255,255,.12);
-      aspect-ratio: 16 / 9;
-    }
-    .live-image-link img {
-      display: block;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-    .live-image-link:focus-visible {
-      outline: 3px solid #ffcc00;
-      outline-offset: 3px;
-    }
+    /* Swipeable image carousel between live chat and reactions */
+    .live-image-strip { position: relative; width: 100%; max-width: 1120px; margin: 14px auto 16px; padding: 0 46px; box-sizing: border-box; }
+    .live-image-viewport { overflow-x: auto; scroll-behavior: smooth; scroll-snap-type: x mandatory; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+    .live-image-viewport::-webkit-scrollbar { display: none; }
+    .live-image-strip-inner { display: flex; gap: 12px; width: max-content; }
+    .live-image-link { display: block; flex: 0 0 300px; max-width: 320px; min-width: 180px; overflow: hidden; border-radius: 12px; background: #101820; border: 1px solid rgba(255,255,255,.12); aspect-ratio: 16 / 9; scroll-snap-align: start; }
+    .live-image-link img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .live-image-link:focus-visible { outline: 3px solid #ffcc00; outline-offset: 3px; }
+    .image-carousel-arrow { position: absolute; top: 50%; transform: translateY(-50%); z-index: 2; width: 36px; height: 36px; border: 0; border-radius: 50%; background: rgba(12,20,28,.88); color: #fff; font-size: 28px; line-height: 1; cursor: pointer; box-shadow: 0 2px 10px rgba(0,0,0,.25); }
+    .image-carousel-prev { left: 5px; } .image-carousel-next { right: 5px; }
+    .image-carousel-arrow:disabled { opacity: .35; cursor: default; }
     @media (max-width: 700px) {
-      .live-image-strip-inner {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 8px;
-      }
-      .live-image-link:last-child {
-        grid-column: 1 / -1;
-        max-width: calc(50% - 4px);
-        width: 100%;
-        justify-self: center;
-      }
+      .live-image-strip { padding: 0 38px; }
+      .live-image-strip-inner { gap: 10px; }
+      .live-image-link { flex-basis: min(76vw, 300px); min-width: 0; }
+      .image-carousel-arrow { width: 30px; height: 30px; font-size: 24px; }
+      .image-carousel-prev { left: 3px; } .image-carousel-next { right: 3px; }
     }
 
 </style>
@@ -528,25 +502,29 @@ l.parentNode.insertBefore(s, l);
     </section>
 
 
-    <!-- Image strip: shown after Live Chat and before reactions -->
+    <!-- Swipeable image carousel: after Live Chat and before reactions -->
     <section class="live-image-strip" aria-label="Live stream images">
-      <div class="live-image-strip-inner">
-        <a class="live-image-link" href="https://drive.google.com/file/d/1KceB9OsAwDgCmX-tGtJIY0gRFhfwnVYA/view?usp=drivesdk" target="_blank" rel="noopener noreferrer" aria-label="Open live image 1">
-          <img src="https://drive.google.com/thumbnail?id=1KceB9OsAwDgCmX-tGtJIY0gRFhfwnVYA&sz=w1200" alt="Live image 1" loading="lazy" referrerpolicy="no-referrer">
-        </a>
-        <a class="live-image-link" href="https://drive.google.com/file/d/1iVjeLZVQ9BU8j4chUJdWkA-unS-vU_7Y/view?usp=drivesdk" target="_blank" rel="noopener noreferrer" aria-label="Open live image 2">
-          <img src="https://drive.google.com/thumbnail?id=1iVjeLZVQ9BU8j4chUJdWkA-unS-vU_7Y&sz=w1200" alt="Live image 2" loading="lazy" referrerpolicy="no-referrer">
-        </a>
-        <a class="live-image-link" href="https://drive.google.com/file/d/1rAd5zSn8VGrUMhMf7fGbqmlIW1ByzP5W/view?usp=drivesdk" target="_blank" rel="noopener noreferrer" aria-label="Open live image 3">
-          <img src="https://drive.google.com/thumbnail?id=1rAd5zSn8VGrUMhMf7fGbqmlIW1ByzP5W&sz=w1200" alt="Live image 3" loading="lazy" referrerpolicy="no-referrer">
-        </a>
-        <a class="live-image-link" href="https://drive.google.com/file/d/1VQ_jtzwsVk4htMCg8I6R8u2HXgL2SjhF/view?usp=drivesdk" target="_blank" rel="noopener noreferrer" aria-label="Open live image 4">
-          <img src="https://drive.google.com/thumbnail?id=1VQ_jtzwsVk4htMCg8I6R8u2HXgL2SjhF&sz=w1200" alt="Live image 4" loading="lazy" referrerpolicy="no-referrer">
-        </a>
-        <a class="live-image-link" href="https://drive.google.com/file/d/1eVhe5WJGGGbwL2uFIaCRnnpAysAjJqyd/view?usp=drivesdk" target="_blank" rel="noopener noreferrer" aria-label="Open live image 5">
-          <img src="https://drive.google.com/thumbnail?id=1eVhe5WJGGGbwL2uFIaCRnnpAysAjJqyd&sz=w1200" alt="Live image 5" loading="lazy" referrerpolicy="no-referrer">
-        </a>
+      <button class="image-carousel-arrow image-carousel-prev" type="button" aria-label="Previous images">&#8249;</button>
+      <div class="live-image-viewport">
+        <div class="live-image-strip-inner">
+          <a class="live-image-link" href="https://drive.google.com/file/d/1KceB9OsAwDgCmX-tGtJIY0gRFhfwnVYA/view?usp=drivesdk" target="_blank" rel="noopener noreferrer" aria-label="Open live image 1">
+            <img src="https://drive.google.com/thumbnail?id=1KceB9OsAwDgCmX-tGtJIY0gRFhfwnVYA&sz=w1200" alt="Live image 1" loading="lazy" referrerpolicy="no-referrer">
+          </a>
+          <a class="live-image-link" href="https://drive.google.com/file/d/1iVjeLZVQ9BU8j4chUJdWkA-unS-vU_7Y/view?usp=drivesdk" target="_blank" rel="noopener noreferrer" aria-label="Open live image 2">
+            <img src="https://drive.google.com/thumbnail?id=1iVjeLZVQ9BU8j4chUJdWkA-unS-vU_7Y&sz=w1200" alt="Live image 2" loading="lazy" referrerpolicy="no-referrer">
+          </a>
+          <a class="live-image-link" href="https://drive.google.com/file/d/1rAd5zSn8VGrUMhMf7fGbqmlIW1ByzP5W/view?usp=drivesdk" target="_blank" rel="noopener noreferrer" aria-label="Open live image 3">
+            <img src="https://drive.google.com/thumbnail?id=1rAd5zSn8VGrUMhMf7fGbqmlIW1ByzP5W&sz=w1200" alt="Live image 3" loading="lazy" referrerpolicy="no-referrer">
+          </a>
+          <a class="live-image-link" href="https://drive.google.com/file/d/1VQ_jtzwsVk4htMCg8I6R8u2HXgL2SjhF/view?usp=drivesdk" target="_blank" rel="noopener noreferrer" aria-label="Open live image 4">
+            <img src="https://drive.google.com/thumbnail?id=1VQ_jtzwsVk4htMCg8I6R8u2HXgL2SjhF&sz=w1200" alt="Live image 4" loading="lazy" referrerpolicy="no-referrer">
+          </a>
+          <a class="live-image-link" href="https://drive.google.com/file/d/1eVhe5WJGGGbwL2uFIaCRnnpAysAjJqyd/view?usp=drivesdk" target="_blank" rel="noopener noreferrer" aria-label="Open live image 5">
+            <img src="https://drive.google.com/thumbnail?id=1eVhe5WJGGGbwL2uFIaCRnnpAysAjJqyd&sz=w1200" alt="Live image 5" loading="lazy" referrerpolicy="no-referrer">
+          </a>
+        </div>
       </div>
+      <button class="image-carousel-arrow image-carousel-next" type="button" aria-label="Next images">&#8250;</button>
     </section>
 
     <div class="reactions" aria-label="Live reactions">
@@ -1290,5 +1268,31 @@ s.referrerPolicy = 'no-referrer-when-downgrade';
 l.parentNode.insertBefore(s, l);
 })({})
 </script>
- </body>
+ <script>
+(function () {
+  const carousel = document.querySelector('.live-image-strip');
+  if (!carousel) return;
+  const viewport = carousel.querySelector('.live-image-viewport');
+  const prev = carousel.querySelector('.image-carousel-prev');
+  const next = carousel.querySelector('.image-carousel-next');
+  function updateArrows() {
+    const maxScroll = viewport.scrollWidth - viewport.clientWidth;
+    prev.disabled = viewport.scrollLeft <= 2;
+    next.disabled = viewport.scrollLeft >= maxScroll - 2;
+  }
+  function moveCarousel(direction) {
+    const item = viewport.querySelector('.live-image-link');
+    const gap = parseFloat(getComputedStyle(viewport.querySelector('.live-image-strip-inner')).gap) || 12;
+    const step = item ? item.getBoundingClientRect().width + gap : viewport.clientWidth * 0.8;
+    viewport.scrollBy({ left: direction * step, behavior: 'smooth' });
+  }
+  prev.addEventListener('click', () => moveCarousel(-1));
+  next.addEventListener('click', () => moveCarousel(1));
+  viewport.addEventListener('scroll', updateArrows, { passive: true });
+  window.addEventListener('resize', updateArrows);
+  updateArrows();
+})();
+</script>
+
+</body>
 </html> 

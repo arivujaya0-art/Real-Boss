@@ -656,21 +656,33 @@ body{
   const slsVastAdContainer = document.getElementById("slsVastAdContainer");
   const slsVastAdStatus = document.getElementById("slsVastAdStatus");
   const slsPlayerElement = document.querySelector(".player");
+
+  // Primary provider tag supplied by the site owner.
   const SLS_VAST_TAG_URL = "https://crookedagreement.com/dNmfF.zgdPGkNCvkZPGiUV/jeemW9JubZ_UhlNkPPFTmcm2UNqz/YTz/NZDgkPtDNuzeYk3ZNTjmMs1wMUwl";
-  let slsImaLoader = null;
+
+  // Google IMA official sample tag. TEST CREATIVE ONLY — not monetized.
+  // Used only if the primary provider tag fails or returns no ad.
+  const SLS_VAST_TEST_FALLBACK_URL =
+    "https://pubads.g.doubleclick.net/gampad/ads?iu=/21775744923/external/single_ad_samples&sz=640x480&cust_params=sample_ct%3Dlinear&ciu_szs=300x250%2C728x90&gdfp_req=1&output=vast&unviewed_position_start=1&env=vp&correlator=";
+
   let slsVastTimeout = null;
   let slsVastManager = null;
   let slsVastFinished = false;
+  let slsVastFallbackUsed = false;
+  let slsVastAdsLoader = null;
+  let slsVastAdDisplayContainer = null;
 
   function finishSlsVastAd(reason) {
     if (slsVastFinished) return;
     slsVastFinished = true;
+
     if (slsVastTimeout) window.clearTimeout(slsVastTimeout);
     slsVastTimeout = null;
 
     try { slsVastManager?.destroy(); } catch (e) {}
     slsVastManager = null;
 
+    try { slsVastVideo?.pause(); } catch (e) {}
     if (slsVastAdLayer) slsVastAdLayer.hidden = true;
     slsPlayerElement?.classList.remove("sls-vast-active");
 
@@ -681,46 +693,100 @@ body{
     console.info("VAST ad finished/fallback:", reason);
   }
 
-  function startSlsVastAdThenLive() {
-    if (!slsVastAdLayer || !slsVastVideo || !slsVastAdContainer) {
-      console.warn("VAST ad elements missing; opening live stream.");
+  function makeSlsVastRequest(tagUrl) {
+    const request = new google.ima.AdsRequest();
+    request.adTagUrl = tagUrl;
+    request.linearAdSlotWidth = slsVastAdLayer.clientWidth || 640;
+    request.linearAdSlotHeight = slsVastAdLayer.clientHeight || 360;
+    request.nonLinearAdSlotWidth = slsVastAdLayer.clientWidth || 640;
+    request.nonLinearAdSlotHeight = Math.max(
+      50, Math.floor((slsVastAdLayer.clientHeight || 360) * 0.2)
+    );
+    request.setAdWillAutoPlay(true);
+    request.setAdWillPlayMuted(false);
+    return request;
+  }
+
+  function requestSlsVastFallback(reason) {
+    if (slsVastFinished || slsVastFallbackUsed) {
+      finishSlsVastAd(reason || "ad unavailable");
       return;
     }
 
-    // Keep the original Play Live click as the user gesture for IMA initialization.
+    slsVastFallbackUsed = true;
+    if (slsVastTimeout) window.clearTimeout(slsVastTimeout);
+    slsVastTimeout = null;
+    try { slsVastManager?.destroy(); } catch (e) {}
+    slsVastManager = null;
+
+    if (slsVastAdStatus) {
+      slsVastAdStatus.textContent = "Trying backup test ad…";
+    }
+    console.warn("Primary VAST tag failed; trying Google's test ad tag:", reason);
+
+    // Give the test tag a short window; never leave the player stuck loading.
+    slsVastTimeout = window.setTimeout(() => {
+      finishSlsVastAd("backup test ad timed out");
+    }, 10000);
+
+    try {
+      if (!slsVastAdsLoader) {
+        finishSlsVastAd("IMA loader unavailable");
+        return;
+      }
+      slsVastAdsLoader.requestAds(
+        makeSlsVastRequest(SLS_VAST_TEST_FALLBACK_URL)
+      );
+    } catch (err) {
+      console.error("Backup test ad request failed:", err);
+      finishSlsVastAd("backup test ad request error");
+    }
+  }
+
+  function startSlsVastAdThenLive() {
+    if (!slsVastAdLayer || !slsVastVideo || !slsVastAdContainer) {
+      console.warn("VAST ad elements missing; opening live stream.");
+      if (liveFrame) liveFrame.style.visibility = "visible";
+      return;
+    }
+
     slsVastFinished = false;
+    slsVastFallbackUsed = false;
     slsVastAdLayer.hidden = false;
     slsPlayerElement?.classList.add("sls-vast-active");
     if (slsVastAdStatus) slsVastAdStatus.textContent = "Loading video ad…";
 
-    slsVastTimeout = window.setTimeout(() => {
-      finishSlsVastAd("ad request timeout");
-    }, 15000);
-
     if (!window.google || !google.ima) {
-      console.warn("Google IMA SDK not ready; opening live stream.");
+      console.error("Google IMA SDK did not load.");
       finishSlsVastAd("IMA SDK unavailable");
       return;
     }
 
     try {
-      const adDisplayContainer = new google.ima.AdDisplayContainer(
+      slsVastAdDisplayContainer = new google.ima.AdDisplayContainer(
         slsVastAdContainer, slsVastVideo
       );
-      const adsLoader = new google.ima.AdsLoader(adDisplayContainer);
+      slsVastAdsLoader = new google.ima.AdsLoader(slsVastAdDisplayContainer);
 
-      adsLoader.addEventListener(
+      slsVastAdsLoader.addEventListener(
         google.ima.AdsManagerLoadedEvent.Type.ADS_MANAGER_LOADED,
         (event) => {
+          if (slsVastFinished) return;
+          if (slsVastTimeout) window.clearTimeout(slsVastTimeout);
+          slsVastTimeout = null;
           try {
-            const renderingSettings = new google.ima.AdsRenderingSettings();
-            renderingSettings.restoreCustomPlaybackStateOnAdBreakComplete = true;
-            slsVastManager = event.getAdsManager(slsVastVideo, renderingSettings);
+            const settings = new google.ima.AdsRenderingSettings();
+            settings.restoreCustomPlaybackStateOnAdBreakComplete = true;
+            slsVastManager = event.getAdsManager(slsVastVideo, settings);
 
             slsVastManager.addEventListener(
               google.ima.AdEvent.Type.LOADED,
               () => {
-                if (slsVastAdStatus) slsVastAdStatus.textContent = "Advertisement";
+                if (slsVastAdStatus) {
+                  slsVastAdStatus.textContent = slsVastFallbackUsed
+                    ? "Test ad (not monetized)"
+                    : "Advertisement";
+                }
               }
             );
             slsVastManager.addEventListener(
@@ -737,9 +803,14 @@ body{
             );
             slsVastManager.addEventListener(
               google.ima.AdErrorEvent.Type.AD_ERROR,
-              (adErrorEvent) => {
-                console.error("IMA ad error:", adErrorEvent.getError());
-                finishSlsVastAd("IMA ad error");
+              (event) => {
+                const error = event.getError();
+                console.error("IMA ad playback error:", {
+                  message: error.getMessage?.(),
+                  code: error.getErrorCode?.(),
+                  vastErrorCode: error.getVastErrorCode?.()
+                });
+                requestSlsVastFallback("primary/creative playback error");
               }
             );
 
@@ -751,36 +822,37 @@ body{
             slsVastManager.start();
           } catch (err) {
             console.error("Could not start VAST ad manager:", err);
-            finishSlsVastAd("manager start failed");
+            requestSlsVastFallback("ad manager start failed");
           }
         },
         false
       );
 
-      adsLoader.addEventListener(
+      slsVastAdsLoader.addEventListener(
         google.ima.AdErrorEvent.Type.AD_ERROR,
         (event) => {
-          console.error("VAST request error:", event.getError());
-          finishSlsVastAd("VAST request error");
+          const error = event.getError();
+          console.error("VAST request error:", {
+            message: error.getMessage?.(),
+            code: error.getErrorCode?.(),
+            vastErrorCode: error.getVastErrorCode?.()
+          });
+          requestSlsVastFallback("primary VAST tag returned no playable ad");
         },
         false
       );
 
-      adDisplayContainer.initialize();
-      const adsRequest = new google.ima.AdsRequest();
-      adsRequest.adTagUrl = SLS_VAST_TAG_URL;
-      adsRequest.linearAdSlotWidth = slsVastAdLayer.clientWidth || 640;
-      adsRequest.linearAdSlotHeight = slsVastAdLayer.clientHeight || 360;
-      adsRequest.nonLinearAdSlotWidth = slsVastAdLayer.clientWidth || 640;
-      adsRequest.nonLinearAdSlotHeight = Math.max(
-        50, Math.floor((slsVastAdLayer.clientHeight || 360) * 0.2)
-      );
-      adsRequest.setAdWillAutoPlay(true);
-      adsRequest.setAdWillPlayMuted(false);
-      adsLoader.requestAds(adsRequest);
+      // IMA requires initialization directly from the visitor's click gesture.
+      slsVastAdDisplayContainer.initialize();
+
+      slsVastTimeout = window.setTimeout(() => {
+        requestSlsVastFallback("primary VAST request timed out");
+      }, 8000);
+
+      slsVastAdsLoader.requestAds(makeSlsVastRequest(SLS_VAST_TAG_URL));
     } catch (err) {
       console.error("VAST/IMA setup error:", err);
-      finishSlsVastAd("IMA setup error");
+      requestSlsVastFallback("IMA setup error");
     }
   }
 

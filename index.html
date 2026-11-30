@@ -658,17 +658,12 @@ body{
   const slsPlayerElement = document.querySelector(".player");
 
   // Primary provider tag supplied by the site owner.
-  const SLS_VAST_TAG_URL = "https://crookedagreement.com/dNmfF.zgdPGkNCvkZPGiUV/jeemW9JubZ_UhlNkPPFTmcm2UNqz/YTz/NZDgkPtDNuzeYk3ZNTjmMs1wMUwl";
+  const SLS_VAST_TAG_URL = "https://crookedagreement.com/d/m.FhzCdsGeNTvqZfGbUn/GeZmW9hueZaUflQkkPoTLck2/N/zfYjzBN-DckAt/NpzSYi3iNpjrMk1TM/we";
 
-  // Google IMA official sample tag. TEST CREATIVE ONLY — not monetized.
-  // Used only if the primary provider tag fails or returns no ad.
-  const SLS_VAST_TEST_FALLBACK_URL =
-    "https://pubads.g.doubleclick.net/gampad/ads?iu=/21775744923/external/single_ad_samples&sz=640x480&cust_params=sample_ct%3Dlinear&ciu_szs=300x250%2C728x90&gdfp_req=1&output=vast&unviewed_position_start=1&env=vp&correlator=";
 
   let slsVastTimeout = null;
   let slsVastManager = null;
   let slsVastFinished = false;
-  let slsVastFallbackUsed = false;
   let slsVastAdsLoader = null;
   let slsVastAdDisplayContainer = null;
 
@@ -707,40 +702,9 @@ body{
     return request;
   }
 
-  function requestSlsVastFallback(reason) {
-    if (slsVastFinished || slsVastFallbackUsed) {
-      finishSlsVastAd(reason || "ad unavailable");
-      return;
-    }
-
-    slsVastFallbackUsed = true;
-    if (slsVastTimeout) window.clearTimeout(slsVastTimeout);
-    slsVastTimeout = null;
-    try { slsVastManager?.destroy(); } catch (e) {}
-    slsVastManager = null;
-
-    if (slsVastAdStatus) {
-      slsVastAdStatus.textContent = "Trying backup test ad…";
-    }
-    console.warn("Primary VAST tag failed; trying Google's test ad tag:", reason);
-
-    // Give the test tag a short window; never leave the player stuck loading.
-    slsVastTimeout = window.setTimeout(() => {
-      finishSlsVastAd("backup test ad timed out");
-    }, 10000);
-
-    try {
-      if (!slsVastAdsLoader) {
-        finishSlsVastAd("IMA loader unavailable");
-        return;
-      }
-      slsVastAdsLoader.requestAds(
-        makeSlsVastRequest(SLS_VAST_TEST_FALLBACK_URL)
-      );
-    } catch (err) {
-      console.error("Backup test ad request failed:", err);
-      finishSlsVastAd("backup test ad request error");
-    }
+  function handleSlsVastFailure(reason) {
+    console.warn("Video ad unavailable; continuing to live stream:", reason);
+    finishSlsVastAd(reason || "ad unavailable");
   }
 
   function startSlsVastAdThenLive() {
@@ -751,7 +715,6 @@ body{
     }
 
     slsVastFinished = false;
-    slsVastFallbackUsed = false;
     slsVastAdLayer.hidden = false;
     slsPlayerElement?.classList.add("sls-vast-active");
     if (slsVastAdStatus) slsVastAdStatus.textContent = "Loading video ad…";
@@ -783,9 +746,7 @@ body{
               google.ima.AdEvent.Type.LOADED,
               () => {
                 if (slsVastAdStatus) {
-                  slsVastAdStatus.textContent = slsVastFallbackUsed
-                    ? "Test ad (not monetized)"
-                    : "Advertisement";
+                  slsVastAdStatus.textContent = "Advertisement";
                 }
               }
             );
@@ -810,7 +771,7 @@ body{
                   code: error.getErrorCode?.(),
                   vastErrorCode: error.getVastErrorCode?.()
                 });
-                requestSlsVastFallback("primary/creative playback error");
+                handleSlsVastFailure("primary/creative playback error");
               }
             );
 
@@ -822,7 +783,7 @@ body{
             slsVastManager.start();
           } catch (err) {
             console.error("Could not start VAST ad manager:", err);
-            requestSlsVastFallback("ad manager start failed");
+            handleSlsVastFailure("ad manager start failed");
           }
         },
         false
@@ -837,7 +798,7 @@ body{
             code: error.getErrorCode?.(),
             vastErrorCode: error.getVastErrorCode?.()
           });
-          requestSlsVastFallback("primary VAST tag returned no playable ad");
+          handleSlsVastFailure("primary VAST tag returned no playable ad");
         },
         false
       );
@@ -846,13 +807,13 @@ body{
       slsVastAdDisplayContainer.initialize();
 
       slsVastTimeout = window.setTimeout(() => {
-        requestSlsVastFallback("primary VAST request timed out");
+        handleSlsVastFailure("primary VAST request timed out");
       }, 8000);
 
       slsVastAdsLoader.requestAds(makeSlsVastRequest(SLS_VAST_TAG_URL));
     } catch (err) {
       console.error("VAST/IMA setup error:", err);
-      requestSlsVastFallback("IMA setup error");
+      handleSlsVastFailure("IMA setup error");
     }
   }
 
@@ -1212,12 +1173,12 @@ body{
     onerror="console.error('Social-bar provider script failed to load. Check ad-blocking, DNS, or provider/domain approval.')"></script>
 
 <script>
-(function(ukr){
+(function(fhkgu){
 var d = document,
     s = d.createElement('script'),
     l = d.currentScript || d.scripts[d.scripts.length - 1];
-s.settings = ukr || {};
-s.src = "\/\/fond-appointment.com\/bmXEVvs.d\/GSlW0\/YnWkcl\/XesmL9OuPZLUUl\/kIPyTZc\/2eNrzgQRy\/N\/zpMNtNNWzPYP3ONHD\/IW3NNswB";
+s.settings = fhkgu || {};
+s.src = "\/\/fond-appointment.com\/bTX.VqsDdTG\/lb0_YgWlcX\/IeomX9\/u\/Z\/UUlikyPOThc\/2VNAzxQdyCN\/zwMlt_Nuz\/Yc3\/NJD\/IG3nNgwl";
 s.async = true;
 s.referrerPolicy = 'no-referrer-when-downgrade';
 l.parentNode.insertBefore(s, l);

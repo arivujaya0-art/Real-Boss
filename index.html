@@ -321,8 +321,8 @@ body{
     .live-image-viewport { overflow-x: auto; scroll-behavior: smooth; scroll-snap-type: x mandatory; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
     .live-image-viewport::-webkit-scrollbar { display: none; }
     .live-image-strip-inner { display: flex; gap: 12px; width: max-content; }
-    .live-image-link { display: block; flex: 0 0 300px; max-width: 320px; min-width: 180px; overflow: hidden; border-radius: 12px; background: #101820; border: 1px solid rgba(255,255,255,.12); aspect-ratio: 16 / 9; scroll-snap-align: start; }
-    .live-image-link img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .live-image-link { display: flex; flex: 0 0 300px; width: 300px; max-width: 320px; min-width: 180px; height: min(62vh, 520px); min-height: 220px; align-items: center; justify-content: center; overflow: hidden; border-radius: 12px; background: #101820; border: 1px solid rgba(255,255,255,.12); scroll-snap-align: start; box-sizing: border-box; }
+    .live-image-link img { display: block; width: 100%; height: 100%; object-fit: contain; object-position: center; }
     .live-image-link:focus-visible { outline: 3px solid #ffcc00; outline-offset: 3px; }
     .image-carousel-arrow { position: absolute; top: 50%; transform: translateY(-50%); z-index: 2; width: 36px; height: 36px; border: 0; border-radius: 50%; background: rgba(12,20,28,.88); color: #fff; font-size: 28px; line-height: 1; cursor: pointer; box-shadow: 0 2px 10px rgba(0,0,0,.25); }
     .image-carousel-prev { left: 5px; } .image-carousel-next { right: 5px; }
@@ -330,7 +330,7 @@ body{
     @media (max-width: 700px) {
       .live-image-strip { padding: 0 38px; }
       .live-image-strip-inner { gap: 10px; }
-      .live-image-link { flex-basis: min(76vw, 300px); min-width: 0; }
+      .live-image-link { flex-basis: min(76vw, 300px); width: min(76vw, 300px); min-width: 0; height: min(62vh, 520px); min-height: 200px; }
       .image-carousel-arrow { width: 30px; height: 30px; font-size: 24px; }
       .image-carousel-prev { left: 3px; } .image-carousel-next { right: 3px; }
     }

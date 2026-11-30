@@ -421,7 +421,7 @@ body{
         <iframe
           id="youtubeChatFrame"
           title="Live Chat"
-          src="https://www.youtube.com/live_chat?v=iZTPJhMoMZI&amp;embed_domain=tamilplaytv.pages.dev&amp;dark_theme=1"
+          src="https://www.youtube.com/live_chat?v=lSLPmxkvoc4&amp;embed_domain=tamilplaytv.pages.dev&amp;dark_theme=1"
           scrolling="yes"
           referrerpolicy="strict-origin-when-cross-origin"
           allow="autoplay; encrypted-media"
@@ -521,7 +521,7 @@ body{
     // with the matching theme; the site can style the outer chat card separately.
     const chatFrame = document.getElementById("youtubeChatFrame");
     if (chatFrame) {
-      const chatUrl = new URL("https://www.youtube.com/live_chat?v=iZTPJhMoMZI&embed_domain=tamilplaytv.pages.dev");
+      const chatUrl = new URL("https://www.youtube.com/live_chat?v=lSLPmxkvoc4&embed_domain=tamilplaytv.pages.dev");
       if (selected === "dark") chatUrl.searchParams.set("dark_theme", "1");
       else chatUrl.searchParams.delete("dark_theme");
       const nextChatSrc = chatUrl.toString();

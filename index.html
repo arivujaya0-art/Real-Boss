@@ -32,7 +32,7 @@ header{display:flex;align-items:center;justify-content:space-between;gap:14px;pa
 .vpn-download-btn:active{transform:scale(.98)}
 .vpn-download-btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 .intro{padding:30px 0 18px}.eyebrow{color:var(--accent);font-size:11px;font-weight:900;letter-spacing:1.8px}.intro h1{margin:7px 0 4px;font-size:clamp(30px,5vw,46px);line-height:1.12;letter-spacing:-1.5px}.intro p{margin:0;color:var(--muted);font-size:14px}
-.card{overflow:hidden;margin:0 0 18px;border:1px solid var(--line);border-radius:var(--radius);background:var(--panel);box-shadow:var(--shadow)}.section-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 20px}.section-heading h2{margin:0;font-size:17px;font-weight:850;letter-spacing:-.3px}.player{position:relative;overflow:hidden;aspect-ratio:16/9;background:#03050a}.player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}.video-ad-tap-layer{position:absolute;z-index:5;inset:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#070914aa,#07091444)}.video-ad-play-button{display:flex;align-items:center;gap:10px;border:1px solid #ffffff55;border-radius:999px;padding:13px 22px;color:#fff;background:linear-gradient(135deg,#7c3aed,#db2777);box-shadow:0 12px 35px #0006;font-weight:850}.video-ad-play-icon{display:grid;place-items:center;width:27px;height:27px;border-radius:50%;background:#ffffff26}
+.card{overflow:hidden;margin:0 0 18px;border:1px solid var(--line);border-radius:var(--radius);background:var(--panel);box-shadow:var(--shadow)}.section-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 20px}.section-heading h2{margin:0;font-size:17px;font-weight:850;letter-spacing:-.3px}.player{position:relative;overflow:hidden;aspect-ratio:16/9;background:#03050a}.player iframe,.player video{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}.player video{object-fit:contain}.video-ad-tap-layer{position:absolute;z-index:5;inset:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#070914aa,#07091444)}.video-ad-play-button{display:flex;align-items:center;gap:10px;border:1px solid #ffffff55;border-radius:999px;padding:13px 22px;color:#fff;background:linear-gradient(135deg,#7c3aed,#db2777);box-shadow:0 12px 35px #0006;font-weight:850}.video-ad-play-icon{display:grid;place-items:center;width:27px;height:27px;border-radius:50%;background:#ffffff26}
 .chat-card{overflow:hidden;margin:0 0 18px;border:1px solid color-mix(in srgb,var(--accent) 32%,var(--line));border-radius:var(--radius);background:linear-gradient(145deg,color-mix(in srgb,var(--accent) 9%,var(--panel)),var(--panel) 48%,color-mix(in srgb,var(--accent2) 7%,var(--panel)));box-shadow:var(--shadow)}.chat-header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line);background:linear-gradient(90deg,color-mix(in srgb,var(--accent) 13%,transparent),color-mix(in srgb,var(--accent2) 9%,transparent))}.chat-header h2{margin:0;font-size:16px;font-weight:850;letter-spacing:-.3px}.chat-return-btn{border:1px solid color-mix(in srgb,var(--accent) 35%,var(--line));border-radius:999px;padding:6px 11px;color:var(--text);background:var(--panel2);font-size:11px;font-weight:800}.chat-return-btn:hover{border-color:var(--accent);color:var(--accent)}.youtube-chat-frame{position:relative;width:100%;height:clamp(420px,65vh,620px);background:var(--panel2);overflow:hidden;overscroll-behavior:auto;touch-action:auto}.youtube-chat-frame iframe{position:relative;display:block;width:100%;height:100%;min-height:100%;border:0;background:var(--panel2);pointer-events:auto;touch-action:auto;overscroll-behavior:auto}.chat-card:focus-within{border-color:color-mix(in srgb,var(--accent) 65%,var(--line))}.chat-card,.youtube-chat-frame{overscroll-behavior:auto}.youtube-chat-frame iframe{pointer-events:auto!important;overscroll-behavior:auto!important}.player-card{position:relative;z-index:3}.player-card.video-sticky{position:sticky;top:0;z-index:30;margin-bottom:12px;box-shadow:0 10px 28px rgba(0,0,0,.3)}.player-card.video-sticky .section-heading{padding:8px 12px}.player-card.video-sticky .section-heading h2{font-size:13px}.player-card.video-sticky .player{aspect-ratio:16/9}
 .reactions{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;padding:17px;border:1px solid var(--line);border-radius:var(--radius);background:var(--panel);box-shadow:var(--shadow);margin:0 0 24px}.reaction-btn{display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--line);border-radius:14px;background:var(--panel2);font-size:21px;transition:transform .15s}.reaction-btn:hover{transform:translateY(-3px) scale(1.05);border-color:var(--accent)}.reaction-btn:active{transform:scale(.92)}.reaction-hint{width:100%;text-align:center;color:var(--muted);font-size:11px}.footer{text-align:center;padding:10px 0 28px;color:var(--muted);font-size:11px}.footer p{margin:5px}.emoji-rain{position:fixed;inset:0;z-index:20;pointer-events:none;overflow:hidden}
 .falling-emoji{
@@ -116,7 +116,7 @@ header{padding:14px 0}
   border-radius:6px;background:#000b;color:#fff;font-size:12px;font-weight:700;
   pointer-events:none;
 }
-.player.sls-vast-active #liveFrame{visibility:hidden}
+.player.sls-vast-active #liveFrame,.player.sls-vast-active #liveVideo{visibility:hidden}
 .player.sls-vast-active #playerPlayAdOverlay{display:none!important}
 
 /* Player source selector */
@@ -448,13 +448,29 @@ l.parentNode.insertBefore(s, l);
       </div>
 
       <div class="player">
-<iframe
-          id="liveFrame"
+<!-- Player 1: HLS stream must be played with a video element, not an iframe. -->
+        <video
+          id="liveVideo"
           title="Simply Logic Studios live telecast"
-          src="https://tamilcl.duckdns.org/mystream/index.m3u8"
+          controls
+          autoplay
+          muted
+          playsinline
+          preload="auto"
+          poster=""
+          aria-label="Live video">
+        </video>
+
+        <!-- Player 2: third-party embed remains in an iframe. -->
+        <iframe
+          id="liveFrame"
+          title="Simply Logic Studios live telecast - Player 2"
+          src="https://vkvideo.ru/video_ext.php?oid=1129805393&amp;id=456239019"
           allow="autoplay; encrypted-media; fullscreen; picture-in-picture"
           allowfullscreen
-          referrerpolicy="strict-origin-when-cross-origin">
+          referrerpolicy="strict-origin-when-cross-origin"
+          loading="eager"
+          hidden>
         </iframe>
 
 
@@ -593,6 +609,7 @@ l.parentNode.insertBefore(s, l);
        WEBSITE JAVASCRIPT
   ====================================== -->
 
+  <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.18/dist/hls.min.js"></script>
   <script src="https://imasdk.googleapis.com/js/sdkloader/ima3.js"></script>
   <script>
   "use strict";
@@ -669,32 +686,110 @@ l.parentNode.insertBefore(s, l);
     playerCard?.scrollIntoView({ behavior: "smooth", block: "start" });
   });
 
-  /* Video loads directly: no ad redirect or ad cooldown. */
+  /* HLS Player 1 + embedded Player 2 */
+  const liveVideo = document.getElementById("liveVideo");
   const liveFrame = document.getElementById("liveFrame");
-  if (liveFrame) {
-    liveFrame.setAttribute("loading", "eager");
-  }
-
-
-  /* Player 1 / Player 2 source switching */
-  const playerSources = {
-    player1: "https://tamilcl.duckdns.org/mystream/index.m3u8",
-    player2: "https://vkvideo.ru/video_ext.php?oid=1129805393&id=456239019"
-  };
+  const HLS_SOURCE = "https://tamilcl.duckdns.org/mystream/index.m3u8";
+  const PLAYER2_SOURCE = "https://vkvideo.ru/video_ext.php?oid=1129805393&id=456239019";
   const player1Btn = document.getElementById("player1Btn");
   const player2Btn = document.getElementById("player2Btn");
+  let currentPlayerKey = "player1";
+  let hlsInstance = null;
+
+  function startHlsPlayer() {
+    if (!liveVideo) return;
+
+    // Destroy any previous HLS instance before attaching a new one.
+    if (hlsInstance) {
+      try { hlsInstance.destroy(); } catch (error) {}
+      hlsInstance = null;
+    }
+
+    liveVideo.hidden = false;
+    if (liveFrame) liveFrame.hidden = true;
+
+    if (window.Hls && Hls.isSupported()) {
+      hlsInstance = new Hls({
+        enableWorker: true,
+        lowLatencyMode: true,
+        backBufferLength: 30
+      });
+
+      hlsInstance.loadSource(HLS_SOURCE);
+      hlsInstance.attachMedia(liveVideo);
+
+      hlsInstance.on(Hls.Events.MANIFEST_PARSED, () => {
+        liveVideo.play().catch(error => {
+          console.info("Autoplay was blocked; viewer can press Play.", error);
+        });
+      });
+
+      hlsInstance.on(Hls.Events.ERROR, (event, data) => {
+        if (!data || !data.fatal) return;
+        console.error("HLS fatal error:", data.type, data.details);
+
+        if (data.type === Hls.ErrorTypes.NETWORK_ERROR) {
+          hlsInstance.startLoad();
+        } else if (data.type === Hls.ErrorTypes.MEDIA_ERROR) {
+          hlsInstance.recoverMediaError();
+        } else {
+          hlsInstance.destroy();
+          hlsInstance = null;
+        }
+      });
+    } else if (liveVideo.canPlayType("application/vnd.apple.mpegurl")) {
+      // Safari/iOS native HLS support.
+      liveVideo.src = HLS_SOURCE;
+      liveVideo.play().catch(error => {
+        console.info("Autoplay was blocked; viewer can press Play.", error);
+      });
+    } else {
+      console.error("This browser does not support HLS playback.");
+    }
+  }
 
   function switchLivePlayer(playerKey) {
-    if (!liveFrame || !playerSources[playerKey]) return;
-    if (liveFrame.getAttribute("src") !== playerSources[playerKey]) {
-      liveFrame.setAttribute("src", playerSources[playerKey]);
-    }
+    if (playerKey !== "player1" && playerKey !== "player2") return;
+    currentPlayerKey = playerKey;
+
     const isPlayer1 = playerKey === "player1";
+    if (isPlayer1) {
+      if (liveFrame) {
+        liveFrame.hidden = true;
+        liveFrame.style.visibility = "visible";
+      }
+      startHlsPlayer();
+    } else {
+      if (liveVideo) {
+        liveVideo.pause();
+        liveVideo.hidden = true;
+      }
+      if (hlsInstance) {
+        try { hlsInstance.destroy(); } catch (error) {}
+        hlsInstance = null;
+      }
+      if (liveFrame) {
+        liveFrame.hidden = false;
+        liveFrame.style.visibility = "visible";
+        if (liveFrame.getAttribute("src") !== PLAYER2_SOURCE) {
+          liveFrame.setAttribute("src", PLAYER2_SOURCE);
+        }
+      }
+    }
+
     player1Btn?.classList.toggle("active", isPlayer1);
     player2Btn?.classList.toggle("active", !isPlayer1);
     player1Btn?.setAttribute("aria-pressed", String(isPlayer1));
     player2Btn?.setAttribute("aria-pressed", String(!isPlayer1));
   }
+
+  // Load Player 1 when the page starts.
+  if (liveVideo) {
+    liveVideo.setAttribute("playsinline", "");
+    liveVideo.setAttribute("preload", "auto");
+    startHlsPlayer();
+  }
+  if (liveFrame) liveFrame.setAttribute("loading", "eager");
 
   player1Btn?.addEventListener("click", () => switchLivePlayer("player1"));
   player2Btn?.addEventListener("click", () => switchLivePlayer("player2"));
@@ -754,6 +849,15 @@ l.parentNode.insertBefore(s, l);
     if (liveFrame) {
       liveFrame.style.visibility = "visible";
       liveFrame.removeAttribute("aria-hidden");
+    }
+    if (liveVideo) {
+      liveVideo.style.visibility = "visible";
+      liveVideo.removeAttribute("aria-hidden");
+    }
+    if (currentPlayerKey === "player1" && liveVideo) {
+      liveVideo.play().catch(error => {
+        console.info("Live playback needs a manual Play tap.", error);
+      });
     }
     console.info("VAST ad finished/fallback:", reason);
   }

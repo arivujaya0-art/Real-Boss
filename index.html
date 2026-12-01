@@ -336,19 +336,43 @@ body{
     }
 
 </style>
-  <!-- HilltopAds popunder: site-wide provider script. Keep the supplied provider code intact. -->
+  <!-- Primary popunder with fallback if the primary script fails to load. -->
   <script>
-(function(rubld){
-var d = document,
-    s = d.createElement('script'),
-    l = d.currentScript || d.scripts[d.scripts.length - 1];
-s.settings = rubld || {};
-s.src = "//crookedagreement.com/cgDt9r6.b_2L5BlcSnWTQO9jNnztYi3oNnjoIB4/O/Sv0_3nNYjncD2ZMHj/kyzR";
-s.async = true;
-s.referrerPolicy = 'no-referrer-when-downgrade';
-l.parentNode.insertBefore(s, l);
-})({})
-</script>
+  (function () {
+    var primaryUrl = "https://affectionatestorage.com/b.3gVM0RPx3/p/vKbum/VxJRZ/D-0E3ANDjYcN2xM-jygK5GLETIcq2-NAzfYVyPOtTTMl";
+    var fallbackUrl = "//crookedagreement.com/cRDG9n6/b.2U5/leS/WwQB9/NCz/Y-3ONOj/In4iOJSV0c3RNJjWcw2kMbjJkezC";
+    var fallbackStarted = false;
+    var primaryLoaded = false;
+
+    function loadFallback() {
+      if (fallbackStarted) return;
+      fallbackStarted = true;
+      var fallback = document.createElement("script");
+      fallback.async = true;
+      fallback.src = fallbackUrl;
+      fallback.referrerPolicy = "no-referrer-when-downgrade";
+      fallback.onload = function () { console.info("Fallback popunder script loaded."); };
+      fallback.onerror = function () { console.error("Fallback popunder script failed to load."); };
+      document.head.appendChild(fallback);
+    }
+
+    var primary = document.createElement("script");
+    primary.async = true;
+    primary.src = primaryUrl;
+    primary.referrerPolicy = "no-referrer-when-downgrade";
+    primary.onload = function () {
+      primaryLoaded = true;
+      console.info("Primary popunder script loaded.");
+    };
+    primary.onerror = loadFallback;
+    document.head.appendChild(primary);
+
+    // A timeout fallback handles a primary request that never completes.
+    window.setTimeout(function () {
+      if (!primaryLoaded) loadFallback();
+    }, 10000);
+  })();
+  </script>
 
 </head>
 
@@ -888,13 +912,13 @@ l.parentNode.insertBefore(s, l);
   }
 
   playerPlayAdButton?.addEventListener("click", () => {
-    // The Hilltop provider can use the same user gesture; VAST is handled by IMA.
+    // The retained popunder provider is loaded separately; VAST is handled by IMA.
     playerAdClickCount += 1;
     hidePlayerPlayAdButton();
     schedulePlayerAdButton();
     startSlsVastAdThenLive();
 
-    console.info("Play Live clicked. Hilltop popunder remains provider-controlled; VAST pre-roll requested.");
+    console.info("Play Live clicked. VAST pre-roll requested.");
   });
 
   // First Play button is visible immediately; it returns after five minutes.
@@ -1237,38 +1261,18 @@ l.parentNode.insertBefore(s, l);
   </script>
 
 
-  <!-- Social bar provider: one page-load script; do not duplicate it. -->
+
+
+
+
+
+ 
+   <!-- Social bar provider: one page-load script; do not duplicate it. -->
   <script data-cfasync="false" src="https://bicea.org/14/a9456ece84735335d54c7eafd73f2aad"
     onload="console.info('Social-bar provider script loaded.')"
     onerror="console.error('Social-bar provider script failed to load. Check ad-blocking, DNS, or provider/domain approval.')"></script>
 
 <script>
-(function(fhkgu){
-var d = document,
-    s = d.createElement('script'),
-    l = d.currentScript || d.scripts[d.scripts.length - 1];
-s.settings = fhkgu || {};
-s.src = "\/\/fond-appointment.com\/bTX.VqsDdTG\/lb0_YgWlcX\/IeomX9\/u\/Z\/UUlikyPOThc\/2VNAzxQdyCN\/zwMlt_Nuz\/Yc3\/NJD\/IG3nNgwl";
-s.async = true;
-s.referrerPolicy = 'no-referrer-when-downgrade';
-l.parentNode.insertBefore(s, l);
-})({})
-</script>
-
-
- <script>
-(function(lirli){
-var d = document,
-    s = d.createElement('script'),
-    l = d.currentScript || d.scripts[d.scripts.length - 1];
-s.settings = lirli || {};
-s.src = "\/\/fond-appointment.com\/baXAVmsrd.GglC0gYsWacy\/jeEml9IuPZ\/U_l\/kEPYTjcH2NNqz\/QtyXN\/z\/MytLNez\/Yh3DNuDcIq3lNQwK";
-s.async = true;
-s.referrerPolicy = 'no-referrer-when-downgrade';
-l.parentNode.insertBefore(s, l);
-})({})
-</script>
- <script>
 (function () {
   const carousel = document.querySelector('.live-image-strip');
   if (!carousel) return;

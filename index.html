@@ -399,6 +399,7 @@ body{
       <div class="player-switcher" role="group" aria-label="Choose video player">
         <button type="button" class="player-switch-btn active" id="player1Btn" aria-pressed="true">Player 1</button>
         <button type="button" class="player-switch-btn" id="player2Btn" aria-pressed="false">Player 2</button>
+        <button type="button" class="player-switch-btn" id="player3Btn" aria-pressed="false">Player 3</button>
       </div>
 
       <div class="player">
@@ -622,28 +623,34 @@ body{
   }
 
 
-  /* Player 1 / Player 2 source switching */
+  /* Player 1 / Player 2 / Player 3 source switching */
   const playerSources = {
     player1: "https://player4.spirituallifewell.com/videos/97e0c6a0-7edf-4050-81cc-d5b22203687a",
-    player2: "https://www.youtube.com/embed/lputUCjwe58?si=Hq5JUN90r3WOBKX0"
+    player2: "https://player4.namtamil.com/videos/abbd4fae-f28d-41c6-8ff0-1942faf3aec2",
+    // Temporary dummy URL for Player 3. Replace it with the real player URL later.
+    player3: "https://example.com/"
   };
-  const player1Btn = document.getElementById("player1Btn");
-  const player2Btn = document.getElementById("player2Btn");
+  const playerButtons = {
+    player1: document.getElementById("player1Btn"),
+    player2: document.getElementById("player2Btn"),
+    player3: document.getElementById("player3Btn")
+  };
 
   function switchLivePlayer(playerKey) {
     if (!liveFrame || !playerSources[playerKey]) return;
     if (liveFrame.getAttribute("src") !== playerSources[playerKey]) {
       liveFrame.setAttribute("src", playerSources[playerKey]);
     }
-    const isPlayer1 = playerKey === "player1";
-    player1Btn?.classList.toggle("active", isPlayer1);
-    player2Btn?.classList.toggle("active", !isPlayer1);
-    player1Btn?.setAttribute("aria-pressed", String(isPlayer1));
-    player2Btn?.setAttribute("aria-pressed", String(!isPlayer1));
+    Object.entries(playerButtons).forEach(([key, button]) => {
+      const selected = key === playerKey;
+      button?.classList.toggle("active", selected);
+      button?.setAttribute("aria-pressed", String(selected));
+    });
   }
 
-  player1Btn?.addEventListener("click", () => switchLivePlayer("player1"));
-  player2Btn?.addEventListener("click", () => switchLivePlayer("player2"));
+  Object.keys(playerButtons).forEach(playerKey => {
+    playerButtons[playerKey]?.addEventListener("click", () => switchLivePlayer(playerKey));
+  });
   // Ad-free Play Live button: reveal the live stream directly.
   const playerPlayOverlay = document.getElementById("playerPlayOverlay");
   const playerPlayButton = document.getElementById("playerPlayButton");

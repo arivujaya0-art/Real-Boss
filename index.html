@@ -413,10 +413,10 @@ body{
         </iframe>
 
 
-        <div id="playerPlayOverlay" class="sls-play-overlay">
-          <button id="playerPlayButton" class="sls-play-button" type="button">
+        <div id="playerPlayOverlay" class="sls-play-overlay" hidden>
+          <button id="playerPlayButton" class="sls-play-button" type="button" aria-label="Open sponsor link in a new tab">
             <span class="sls-play-icon" aria-hidden="true">▶</span>
-            <span>Play Live</span>
+            <span>Continue with Sponsor</span>
           </button>
         </div>
 
@@ -651,19 +651,49 @@ body{
   Object.keys(playerButtons).forEach(playerKey => {
     playerButtons[playerKey]?.addEventListener("click", () => switchLivePlayer(playerKey));
   });
-  // Ad-free Play Live button: reveal the live stream directly.
-  const playerPlayOverlay = document.getElementById("playerPlayOverlay");
-  const playerPlayButton = document.getElementById("playerPlayButton");
+  /* =========================================
+     ADSTERRA SMARTLINK - 6 MINUTE CYCLE
+     Existing Monetag scripts are left unchanged.
+  ========================================== */
+  (() => {
+    const SMARTLINK_URL =
+      "https://arwf.org/4/182ff8b3ca17a9c2a484d848ec393ee6";
+    const INTERVAL_MS = 6 * 60 * 1000;
 
-  playerPlayButton?.addEventListener("click", () => {
-    if (playerPlayOverlay) playerPlayOverlay.hidden = true;
-    if (liveFrame) {
-      liveFrame.style.visibility = "visible";
-      liveFrame.removeAttribute("aria-hidden");
+    const overlay = document.getElementById("playerPlayOverlay");
+    const playButton = document.getElementById("playerPlayButton");
+
+    if (!overlay || !playButton) return;
+
+    let timerId = null;
+
+    // Keep the button hidden for the first six minutes.
+    overlay.hidden = true;
+
+    function scheduleNextButton() {
+      if (timerId !== null) {
+        window.clearTimeout(timerId);
+      }
+
+      overlay.hidden = true;
+
+      timerId = window.setTimeout(() => {
+        overlay.hidden = false;
+        timerId = null;
+      }, INTERVAL_MS);
     }
-  });
 
-  if (playerPlayOverlay) playerPlayOverlay.hidden = false;
+    // First appearance: six minutes after the page loads.
+    scheduleNextButton();
+
+    playButton.addEventListener("click", () => {
+      // Open the clearly identified sponsor link in a new tab.
+      window.open(SMARTLINK_URL, "_blank", "noopener,noreferrer");
+
+      // Hide the button and start a fresh six-minute interval.
+      scheduleNextButton();
+    });
+  })();
 
   /* =====================================
      EMOJI REACTIONS
